@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Interface</title>
+
+  <!-- Google Fonts (Poppins Bold used as Lemon Milk alternative) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for Home Icon -->
+  <script src="https://kit.fontawesome.com/yourkit.js" crossorigin="anonymous"></script>
+
+  <script>
+    function submitReview() {
+      const reviewInput = document.getElementById("reviewInput");
+      const reviewText = reviewInput.value.trim();
+      if (reviewText !== "") {
+        const reviewList = document.getElementById("reviewList");
+        const newReview = document.createElement("div");
+        newReview.className = "review-item";
+        newReview.textContent = reviewText;
+        reviewList.appendChild(newReview);
+        reviewInput.value = "";
+      }
+    }
+
+    function filterCategories() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const categories = document.querySelectorAll(".categories li");
+      categories.forEach(cat => {
+        if (cat.textContent.toLowerCase().includes(query)) {
+          cat.style.display = "flex";
+        } else {
+          cat.style.display = "none";
+        }
+      });
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fef9c3; /* soft yellow */
+      margin: 30px;
+      border: 12px solid #facc15; /* golden border */
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    .container {
+      max-width: 750px;
+      margin: auto;
+    }
+    .home-icon {
+      font-size: 28px;
+      color: #eab308;
+      margin-bottom: 15px;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid #eab308;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .card h2 {
+      margin-bottom: 15px;
+      color: #d97706;
+      text-decoration: underline;
+    }
+    .categories ul {
+      list-style: none;
+      padding: 0;
+
